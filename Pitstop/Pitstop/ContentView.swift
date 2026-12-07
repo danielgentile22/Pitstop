@@ -39,6 +39,9 @@ struct ContentView: View {
     @State private var showEmergencyAlert = false
     @State private var emergencyAlertMsg  = ""
     @State private var isFindingRoute     = false
+    @State private var nearestRequest     = NearestBathroomRequest.shared
+
+    @Environment(\.scenePhase) private var scenePhase
 
     // MARK: - Body
 
@@ -129,7 +132,12 @@ struct ContentView: View {
         }
         .onAppear {
             locationManager.requestPermission()
+            runPendingNearestRequest()
         }
+        // The Nearest Bathroom shortcut and control land here; see `runPendingNearestRequest`.
+        .onChange(of: nearestRequest.isPending) { runPendingNearestRequest() }
+        .onChange(of: scenePhase) { runPendingNearestRequest() }
+        .onChange(of: locationManager.authorizationStatus) { runPendingNearestRequest() }
         // The Map tab fits the camera again once there are bathrooms, even if it was not showing when they came.
         .onChange(of: bathrooms.isEmpty) { _, isEmpty in
             if isEmpty { hasFittedMapCamera = false }
@@ -146,6 +154,17 @@ struct ContentView: View {
 
     /// Fresh fix plus driving times, from tap to answer.
     private static let emergencyDeadline: Duration = .seconds(3)
+
+    /// Runs the emergency flow for a pending `NearestBathroomIntent`, once the app is in front (a
+    /// maps app can only be opened from there) and the location permission is known (a cold launch
+    /// learns it a moment after the view appears, and a first launch has to ask).
+    private func runPendingNearestRequest() {
+        guard nearestRequest.isPending,
+              scenePhase == .active,
+              locationManager.authorizationStatus != .notDetermined else { return }
+        nearestRequest.isPending = false
+        Task { await handleEmergencyTap() }
+    }
 
     /// Opens driving directions to the place with the fewest effective minutes.
     private func handleEmergencyTap() async {

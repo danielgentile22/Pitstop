@@ -10,6 +10,8 @@
 	<dict>
 		<key>com.danielgentile.GeoPoop</key>
 		<string>Pitstop App Store</string>
+		<key>com.danielgentile.GeoPoop.Controls</key>
+		<string>Pitstop Controls App Store</string>
 	</dict>
 	<key>signingCertificate</key>
 	<string>AA3BECD13D7CA3824D87E580A16558F25C33B59A</string>

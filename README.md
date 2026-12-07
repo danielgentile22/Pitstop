@@ -13,6 +13,7 @@ Maps apps know where restaurants are. They don't know whether the bathroom insid
 - **Map and list.** Pins colored by rating, next to Apple's own restroom points of interest. The list is searchable and sorts by distance, rating, date added or name.
 - **Unvisited places.** About 6,000 chain locations in Virginia, Maryland and DC (Target, Walmart, Barnes & Noble, grocery chains, gas stations and convenience stores) show as dimmed pins tinted by how reliably that brand has a public restroom. Pins cluster as you zoom out, and a cluster too tight to split opens a list of its places. "I went here" turns a place into a saved bathroom with its name and address filled in. "No public restroom here" dismisses it, and Show dismissed brings it back to undo.
 - **Emergency button.** One tap ranks your saved bathrooms and the unvisited places by driving time plus penalties: lower ratings, less reliable brands and, from 10 PM to 6 AM, places known not to be open 24 hours. It then opens Google Maps driving directions to the winner, or Apple Maps if Google Maps is not installed. Places more than 45 effective minutes away are out of range, so the button says nothing is in range instead of sending you on a long drive. Offline, it ranks by straight-line distance at 20 mph.
+- **Nearest Bathroom, without the app.** The same emergency lookup runs from Siri ("Pitstop" or "Pitstop nearest bathroom"), Spotlight, the Shortcuts app, and a Control for Control Center or the Lock Screen. Pitstop opens for a moment and hands straight off to directions. If location access is off, it says so instead of guessing.
 - **Detailed entries.** Pin placement on a mini map, by dragging or by address search, with automatic reverse geocoding, a 1 to 5 star rating, access type (free, paid, purchase required, key required, private property), stall type, gender designation, wheelchair access, changing table, toilet paper (including a dispenser rating), bidet type, heated seat, soap, hand drying, typical wait, notes, and up to 10 photos from the library or camera.
 - **Filters.** Minimum rating, maximum distance, access, stall, gender and wait time, nine must-have toggles, and Show unvisited and Show dismissed. Filters apply live, and the same way, to both the map and the list. Criteria only a visit can answer hide unvisited places.
 - **Photos.** A thumbnail carousel on each bathroom and a full-screen viewer with paging, pinch to zoom and swipe to dismiss.
@@ -82,7 +83,7 @@ scripts/testflight.sh              # archive, export, upload
 scripts/testflight.sh --no-upload  # stop after build/export/Pitstop.ipa
 ```
 
-The script reads `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_PATH` and `SIGNING_KEYCHAIN_PASSWORD` from a gitignored `.env` at the repo root. It runs `scripts/check.sh` first and stops if the check fails. It signs with the distribution certificate and the "Pitstop App Store" profile named in `Pitstop/ExportOptions.plist`, numbers each build by date and time, and uploads with the App Store Connect API key. Testers in the internal "Me" group get every build automatically.
+The script reads `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_PATH` and `SIGNING_KEYCHAIN_PASSWORD` from a gitignored `.env` at the repo root. It runs `scripts/check.sh` first and stops if the check fails. It signs with the distribution certificate and the "Pitstop App Store" and "Pitstop Controls App Store" profiles named in `Pitstop/ExportOptions.plist`, numbers each build by date and time, and uploads with the App Store Connect API key. Testers in the internal "Me" group get every build automatically.
 
 The bundle ID is `com.danielgentile.GeoPoop`, the app's earlier name, because the App Store Connect record was created under it. The store name is "Pitstop: Bathroom Map"; the home screen shows "Pitstop".
 
@@ -97,12 +98,14 @@ _Not yet captured._
 scripts/check.sh                Seed tests, iOS preflight and Swift tests (CI runs it too)
 scripts/ios-preflight.sh        Checks Xcode and the simulators before a build
 scripts/testflight.sh           Check, archive, sign and upload to TestFlight
+scripts/app-store-profile.py    Registers a bundle id and installs its App Store profile
 scripts/seed/                   Builds the bundled unvisited-places seed, with tests
 Pitstop/
 ├── ExportOptions.plist         App Store export signing
 ├── Pitstop/
 │   ├── PitstopApp.swift        Entry point and SwiftData container
 │   ├── ContentView.swift       Map/List switcher, toolbar, emergency flow
+│   ├── PitstopShortcuts.swift  Siri phrases and Spotlight entry for Nearest Bathroom
 │   ├── MapTabView.swift        Map tab: filtering, camera, selection
 │   ├── ClusteredMapView.swift  MKMapView wrapper that draws and clusters the pins
 │   ├── ListTabView.swift       Searchable, sortable list
@@ -120,6 +123,8 @@ Pitstop/
 │   ├── DrivingTimeLookup.swift Driving times with a deadline
 │   ├── ImageStorage.swift      On-disk photo storage and caches
 │   └── ...                     Supporting views and helpers
+├── Shared/                     Compiled into the app and the extension: NearestBathroomIntent
+├── PitstopControls/            Widget extension with the Nearest Bathroom Control
 └── PitstopTests/               Swift Testing unit tests
 ```
 

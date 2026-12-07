@@ -37,6 +37,10 @@ final class LocationManager: NSObject, CLLocationManagerDelegate {
         manager.desiredAccuracy = kCLLocationAccuracyNearestTenMeters
         // The map and the list redo work on every published fix, so standing-still jitter must not publish.
         manager.distanceFilter = 25
+        // Known at once, so a shortcut that cold-launches the app doesn't read "not determined"
+        // before the first delegate callback.
+        authorizationStatus = manager.authorizationStatus
+        isApproximateOnly = manager.accuracyAuthorization == .reducedAccuracy
     }
 
     // MARK: - Permission

@@ -2,7 +2,7 @@
 # Archives Pitstop, signs it for the App Store and uploads it to TestFlight with the App Store
 # Connect API key named in .env at the repo root (ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH).
 # Export signs with the distribution certificate named in Pitstop/ExportOptions.plist and the
-# "Pitstop App Store" profile, which must be installed once. The
+# "Pitstop App Store" and "Pitstop Controls App Store" profiles (scripts/app-store-profile.py). The
 # distribution certificate lives in the shared tvhome-signing keychain, unlocked here with
 # SIGNING_KEYCHAIN_PASSWORD (sent to `security -i` on stdin, so it never shows in the process list
 # and no terminal prompt swallows it) so signing
