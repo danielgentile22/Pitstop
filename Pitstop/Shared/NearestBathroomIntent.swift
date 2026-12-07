@@ -10,6 +10,8 @@ struct NearestBathroomIntent: AppIntent {
     static let description = IntentDescription("Opens driving directions to the best nearby bathroom, ranked like the emergency button.")
     static let supportedModes: IntentModes = .foreground(.immediate)
 
+    // The request lives on the main actor, where ContentView reads it.
+    @MainActor
     func perform() async throws -> some IntentResult {
         // ContentView picks this up once the app is active, and shows its own alert on failure.
         NearestBathroomRequest.shared.isPending = true
