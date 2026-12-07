@@ -60,7 +60,7 @@ scripts/check.sh           # seed tests, iOS preflight, Swift tests on a simulat
 scripts/check.sh --fast    # the quick tier only
 ```
 
-CI runs the full check on every push to main, on a self-hosted Mac runner. A committed pre-push hook runs the quick tier; turn it on once per clone with `git config core.hooksPath .githooks`. `scripts/ios-preflight.sh` alone checks in about 20 seconds that Xcode and the simulators are usable, and prints the command that fixes them when they are not.
+CI runs the full check on every push to main, on a self-hosted Mac runner. A committed pre-push hook runs the quick tier; turn it on once per clone with `git config core.hooksPath .githooks`. The iOS part is the shared check stage in `~/Projects/skills/scripts/ios/`, configured by [`ios.conf`](ios.conf). Its preflight, `~/Projects/skills/scripts/ios-preflight.sh`, checks in about 20 seconds that Xcode and the simulators are usable, and prints the command that fixes them when they are not.
 
 ## Unvisited places data
 
@@ -80,11 +80,12 @@ The script prints counts per brand and per state, and bumps the seed version onl
 ## Releasing to TestFlight
 
 ```sh
-scripts/testflight.sh              # archive, export, upload
-scripts/testflight.sh --no-upload  # stop after build/export/Pitstop.ipa
+scripts/testflight.sh              # check, archive, export, upload, tag
+scripts/testflight.sh --dry-run    # check the checkout, credentials and profiles only
+scripts/testflight.sh --no-upload  # stop after the export
 ```
 
-The script reads `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_PATH` and `SIGNING_KEYCHAIN_PASSWORD` from a gitignored `.env` at the repo root. It runs `scripts/check.sh` first and stops if the check fails. It signs with the distribution certificate and the "Pitstop App Store" and "Pitstop Controls App Store" profiles named in `Pitstop/ExportOptions.plist`, numbers each build by date and time, and uploads with the App Store Connect API key. Testers in the internal "Me" group get every build automatically.
+The script is a thin wrapper around the shared ship in `~/Projects/skills/scripts/ios/ship.sh` (its `ADOPTION.md` has every flag). It ships only a clean `main` that matches `origin/main`, runs `scripts/check.sh` first and stops if the check fails. It signs with the distribution certificate and the "Pitstop App Store" and "Pitstop Controls App Store" profiles named in `Pitstop/ExportOptions.plist`, numbers each build by the UTC date and time, uploads with the App Store Connect API key and tags the commit `v<version>+<build>`. Credentials come from `~/.appstoreconnect/asc.env` and `~/.appstoreconnect/signing.env`, outside the repo. Bump the version first with `~/Projects/skills/scripts/ios/version.sh bump minor` (or `patch`). Testers in the internal "Me" group get every build automatically.
 
 The bundle ID is `com.danielgentile.GeoPoop`, the app's earlier name, because the App Store Connect record was created under it. The store name is "Pitstop: Bathroom Map"; the home screen shows "Pitstop".
 
@@ -96,10 +97,10 @@ _Not yet captured._
 ## Project layout
 
 ```
-scripts/check.sh                Seed tests, iOS preflight and Swift tests (CI runs it too)
-scripts/ios-preflight.sh        Checks Xcode and the simulators before a build
-scripts/testflight.sh           Check, archive, sign and upload to TestFlight
-scripts/app-store-profile.py    Registers a bundle id and installs its App Store profile
+scripts/check.sh                Seed tests, then the shared iOS check stage (CI runs it too)
+scripts/testflight.sh           Runs the shared TestFlight ship
+ios.conf                        Settings for the shared iOS tooling
+.githooks/pre-push              Runs the quick check tier before a push
 scripts/seed/                   Builds the bundled unvisited-places seed, with tests
 Pitstop/
 ├── ExportOptions.plist         App Store export signing
