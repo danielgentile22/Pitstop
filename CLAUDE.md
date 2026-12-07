@@ -2,7 +2,8 @@
 
 iOS app (SwiftUI, SwiftData, MapKit). README.md covers features, layout and releasing; this file holds what the code cannot tell you.
 
-- **Check:** `scripts/check.sh` runs the seed tests, the iOS preflight and the Swift tests on a simulator. CI (`.github/workflows/ci.yml`) runs the same script on a hosted macOS runner, and `scripts/testflight.sh` refuses to archive unless it passes. Hosted runners lag the local Xcode, so watch CI after an iOS push.
+- **Check:** `scripts/check.sh` runs the seed tests, the iOS preflight and the Swift tests on a simulator; `--fast` runs only the quick tier. CI (`.github/workflows/ci.yml`) runs the full tier on the Mac Studio's self-hosted runner, on pushes to main and manual runs only (the repo is public), and `scripts/testflight.sh` refuses to archive unless it passes.
+- **Pre-push hook:** `.githooks/pre-push` runs `scripts/check.sh --fast` (activate with `git config core.hooksPath .githooks`). Never bypass it with `--no-verify`.
 - **Preflight:** `scripts/ios-preflight.sh` checks the toolchain in about 20 seconds. On failure its last line is the one command to ask Daniel for. Never build a workaround for broken simulators.
 - **Build only:** `xcodebuild build-for-testing -project Pitstop/Pitstop.xcodeproj -scheme Pitstop -destination 'generic/platform=iOS Simulator' -derivedDataPath build/DerivedData -quiet`. Derived data always goes to `build/DerivedData` (gitignored), one per worktree.
 - **Seed:** tests alone are `uv run --no-project --with pytest pytest scripts/seed`. Rebuild with `python3 scripts/seed/build_seed.py`, never by hand-merging JSON. A new brand goes in `SOURCES` and `BrandProfile.table` with `min_features` set from the spider's nationwide count.

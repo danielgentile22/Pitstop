@@ -56,10 +56,11 @@ Open `Pitstop/Pitstop.xcodeproj` and run the `Pitstop` scheme. There are no depe
 Unit tests use Swift Testing and live in `Pitstop/PitstopTests/`. Run them in Xcode with Product > Test, or run everything from the repo root:
 
 ```sh
-scripts/check.sh    # seed tests, iOS preflight, Swift tests on a simulator
+scripts/check.sh           # seed tests, iOS preflight, Swift tests on a simulator
+scripts/check.sh --fast    # the quick tier only
 ```
 
-CI runs the same script on every push and pull request. `scripts/ios-preflight.sh` alone checks in about 20 seconds that Xcode and the simulators are usable, and prints the command that fixes them when they are not.
+CI runs the full check on every push to main, on a self-hosted Mac runner. A committed pre-push hook runs the quick tier; turn it on once per clone with `git config core.hooksPath .githooks`. `scripts/ios-preflight.sh` alone checks in about 20 seconds that Xcode and the simulators are usable, and prints the command that fixes them when they are not.
 
 ## Unvisited places data
 

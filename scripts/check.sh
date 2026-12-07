@@ -1,14 +1,28 @@
 #!/bin/bash
 # The one check, run by sessions, by CI and by scripts/testflight.sh before it archives.
 # Runs the seed tests, the iOS preflight, then the Swift tests on an iPhone simulator from
-# the newest installed iOS runtime. Exits non-zero on the first failure.
+# the newest installed iOS runtime. Exits non-zero on the first failure and ends with one
+# PASS or FAIL line.
 #
-#   scripts/check.sh
+#   scripts/check.sh          # full tier (CI and releases run this)
+#   scripts/check.sh --fast   # quick tier for the pre-push hook: no simulator build
 set -euo pipefail
 cd "$(dirname "$0")/.."
+tier=full
+for arg in "$@"; do
+  case "$arg" in
+    --fast) tier=fast ;;
+    *) echo "usage: $0 [--fast]" >&2; exit 2 ;;
+  esac
+done
+started=$SECONDS
+trap 'code=$?; if [ $code = 0 ]; then echo "check ($tier): PASS in $((SECONDS - started))s"
+      else echo "check ($tier): FAIL (exit $code) after $((SECONDS - started))s"; fi' EXIT
 
 echo "== seed tests"
 uv run --no-project --with pytest pytest -q scripts/seed
+
+[ "$tier" = fast ] && exit 0
 
 echo "== iOS preflight"
 scripts/ios-preflight.sh
