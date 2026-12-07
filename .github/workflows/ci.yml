@@ -20,8 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: astral-sh/setup-uv@v10
-
+      # uv and xcodegen come from Homebrew, which is on the runner's PATH.
       - run: scripts/check.sh
 
       - name: Upload the build and test logs
