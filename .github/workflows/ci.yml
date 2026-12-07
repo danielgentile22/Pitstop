@@ -30,7 +30,5 @@ jobs:
         with:
           name: ios-logs
           path: |
-            build/check-build.log
-            build/check-test.log
-            build/check.xcresult
+            build/ios-check/
           if-no-files-found: ignore
