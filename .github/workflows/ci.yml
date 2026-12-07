@@ -1,9 +1,10 @@
 name: CI
 
+# The repo is public, so the self-hosted job never runs on pull requests from forks:
+# only pushes to main and manual runs.
 on:
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
 
 concurrency:
@@ -12,24 +13,20 @@ concurrency:
 
 jobs:
   check:
-    name: Seed and iOS tests (scripts/check.sh)
-    # Hosted runners lag the local Xcode, so watch this run after every iOS push.
-    runs-on: macos-26
+    name: Full check (scripts/check.sh)
+    # The Mac Studio's runner, with the same Xcode as local development.
+    runs-on: [self-hosted, macOS, xcode]
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: maxim-lobanov/setup-xcode@v1
-        with:
-          xcode-version: latest-stable
-
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v10
 
       - run: scripts/check.sh
 
       - name: Upload the build and test logs
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ios-logs
           path: |
