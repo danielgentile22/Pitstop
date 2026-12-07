@@ -15,9 +15,11 @@ scripts/ios-preflight.sh
 
 echo "== iOS tests"
 udid=$(xcrun simctl list devices available --json | python3 -c '
-import json, sys
+import itertools, json, sys
 devices = json.load(sys.stdin)["devices"]
-ios = sorted((r for r in devices if ".iOS-" in r), key=lambda r: [int(n) for n in r.split(".iOS-")[1].split("-")], reverse=True)
+# Device-specific runtimes such as iOS-27-2-iPhone19-4 carry non-numeric parts; sort on the version.
+version = lambda r: [int(n) for n in itertools.takewhile(str.isdigit, r.split(".iOS-")[1].split("-"))]
+ios = sorted((r for r in devices if ".iOS-" in r), key=version, reverse=True)
 print(next((d["udid"] for r in ios for d in devices[r] if d["name"].startswith("iPhone")), ""))')
 [ -n "$udid" ] || { echo "error: no available iPhone simulator" >&2; exit 1; }
 flags=(-project Pitstop/Pitstop.xcodeproj -scheme Pitstop -destination "id=$udid"
