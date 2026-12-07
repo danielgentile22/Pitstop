@@ -1,0 +1,246 @@
+# XcodeGen spec for Pitstop.xcodeproj, which is generated and gitignored.
+# Regenerate with: xcodegen --spec Pitstop/project.yml
+name: Pitstop
+options:
+  # Every setting is spelled out below, so nothing comes from XcodeGen's presets.
+  settingPresets: none
+  # A bare `xcodebuild -target` builds Release, as the hand-made project did.
+  defaultConfig: Release
+  bundleIdPrefix: com.danielgentile
+  developmentLanguage: en
+  createIntermediateGroups: false
+  generateEmptyDirectories: false
+  minimumXcodeGenVersion: 2.46.0
+  xcodeVersion: "26.3"
+  groupOrdering:
+    - order: [Pitstop, Shared, PitstopControls, PitstopTests]
+attributes:
+  BuildIndependentTargetsInParallel: 1
+  LastSwiftUpdateCheck: "2630"
+  LastUpgradeCheck: "2630"
+settings:
+  configs:
+    Debug:
+      ALWAYS_SEARCH_USER_PATHS: NO
+      ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+      CLANG_ANALYZER_NONNULL: YES
+      CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION: YES_AGGRESSIVE
+      CLANG_CXX_LANGUAGE_STANDARD: gnu++20
+      CLANG_ENABLE_MODULES: YES
+      CLANG_ENABLE_OBJC_ARC: YES
+      CLANG_ENABLE_OBJC_WEAK: YES
+      CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING: YES
+      CLANG_WARN_BOOL_CONVERSION: YES
+      CLANG_WARN_COMMA: YES
+      CLANG_WARN_CONSTANT_CONVERSION: YES
+      CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS: YES
+      CLANG_WARN_DIRECT_OBJC_ISA_USAGE: YES_ERROR
+      CLANG_WARN_DOCUMENTATION_COMMENTS: YES
+      CLANG_WARN_EMPTY_BODY: YES
+      CLANG_WARN_ENUM_CONVERSION: YES
+      CLANG_WARN_INFINITE_RECURSION: YES
+      CLANG_WARN_INT_CONVERSION: YES
+      CLANG_WARN_NON_LITERAL_NULL_CONVERSION: YES
+      CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF: YES
+      CLANG_WARN_OBJC_LITERAL_CONVERSION: YES
+      CLANG_WARN_OBJC_ROOT_CLASS: YES_ERROR
+      CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER: YES
+      CLANG_WARN_RANGE_LOOP_ANALYSIS: YES
+      CLANG_WARN_STRICT_PROTOTYPES: YES
+      CLANG_WARN_SUSPICIOUS_MOVE: YES
+      CLANG_WARN_UNGUARDED_AVAILABILITY: YES_AGGRESSIVE
+      CLANG_WARN_UNREACHABLE_CODE: YES
+      CLANG_WARN__DUPLICATE_METHOD_MATCH: YES
+      COPY_PHASE_STRIP: NO
+      DEBUG_INFORMATION_FORMAT: dwarf
+      ENABLE_STRICT_OBJC_MSGSEND: YES
+      ENABLE_TESTABILITY: YES
+      ENABLE_USER_SCRIPT_SANDBOXING: YES
+      GCC_C_LANGUAGE_STANDARD: gnu17
+      GCC_DYNAMIC_NO_PIC: NO
+      GCC_NO_COMMON_BLOCKS: YES
+      GCC_OPTIMIZATION_LEVEL: 0
+      GCC_PREPROCESSOR_DEFINITIONS: ["DEBUG=1", "$(inherited)"]
+      GCC_WARN_64_TO_32_BIT_CONVERSION: YES
+      GCC_WARN_ABOUT_RETURN_TYPE: YES_ERROR
+      GCC_WARN_UNDECLARED_SELECTOR: YES
+      GCC_WARN_UNINITIALIZED_AUTOS: YES_AGGRESSIVE
+      GCC_WARN_UNUSED_FUNCTION: YES
+      GCC_WARN_UNUSED_VARIABLE: YES
+      IPHONEOS_DEPLOYMENT_TARGET: "26.2"
+      LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+      MTL_ENABLE_DEBUG_INFO: INCLUDE_SOURCE
+      MTL_FAST_MATH: YES
+      ONLY_ACTIVE_ARCH: YES
+      SDKROOT: iphoneos
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: "DEBUG $(inherited)"
+      SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+    Release:
+      ALWAYS_SEARCH_USER_PATHS: NO
+      ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+      CLANG_ANALYZER_NONNULL: YES
+      CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION: YES_AGGRESSIVE
+      CLANG_CXX_LANGUAGE_STANDARD: gnu++20
+      CLANG_ENABLE_MODULES: YES
+      CLANG_ENABLE_OBJC_ARC: YES
+      CLANG_ENABLE_OBJC_WEAK: YES
+      CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING: YES
+      CLANG_WARN_BOOL_CONVERSION: YES
+      CLANG_WARN_COMMA: YES
+      CLANG_WARN_CONSTANT_CONVERSION: YES
+      CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS: YES
+      CLANG_WARN_DIRECT_OBJC_ISA_USAGE: YES_ERROR
+      CLANG_WARN_DOCUMENTATION_COMMENTS: YES
+      CLANG_WARN_EMPTY_BODY: YES
+      CLANG_WARN_ENUM_CONVERSION: YES
+      CLANG_WARN_INFINITE_RECURSION: YES
+      CLANG_WARN_INT_CONVERSION: YES
+      CLANG_WARN_NON_LITERAL_NULL_CONVERSION: YES
+      CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF: YES
+      CLANG_WARN_OBJC_LITERAL_CONVERSION: YES
+      CLANG_WARN_OBJC_ROOT_CLASS: YES_ERROR
+      CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER: YES
+      CLANG_WARN_RANGE_LOOP_ANALYSIS: YES
+      CLANG_WARN_STRICT_PROTOTYPES: YES
+      CLANG_WARN_SUSPICIOUS_MOVE: YES
+      CLANG_WARN_UNGUARDED_AVAILABILITY: YES_AGGRESSIVE
+      CLANG_WARN_UNREACHABLE_CODE: YES
+      CLANG_WARN__DUPLICATE_METHOD_MATCH: YES
+      COPY_PHASE_STRIP: NO
+      DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+      ENABLE_NS_ASSERTIONS: NO
+      ENABLE_STRICT_OBJC_MSGSEND: YES
+      ENABLE_USER_SCRIPT_SANDBOXING: YES
+      GCC_C_LANGUAGE_STANDARD: gnu17
+      GCC_NO_COMMON_BLOCKS: YES
+      GCC_WARN_64_TO_32_BIT_CONVERSION: YES
+      GCC_WARN_ABOUT_RETURN_TYPE: YES_ERROR
+      GCC_WARN_UNDECLARED_SELECTOR: YES
+      GCC_WARN_UNINITIALIZED_AUTOS: YES_AGGRESSIVE
+      GCC_WARN_UNUSED_FUNCTION: YES
+      GCC_WARN_UNUSED_VARIABLE: YES
+      IPHONEOS_DEPLOYMENT_TARGET: "26.2"
+      LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+      MTL_ENABLE_DEBUG_INFO: NO
+      MTL_FAST_MATH: YES
+      SDKROOT: iphoneos
+      SWIFT_COMPILATION_MODE: wholemodule
+      VALIDATE_PRODUCT: YES
+
+# Settings every target shares. MARKETING_VERSION is the app's version.
+settingGroups:
+  common:
+    CODE_SIGN_STYLE: Automatic
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: 58N856BAX8
+    GENERATE_INFOPLIST_FILE: YES
+    MARKETING_VERSION: "1.2"
+    PRODUCT_NAME: "$(TARGET_NAME)"
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+
+targets:
+  Pitstop:
+    type: application
+    platform: iOS
+    sources:
+      - path: Pitstop
+        type: syncedFolder
+        excludes: [Info.plist]
+      - path: Shared
+        type: syncedFolder
+    dependencies:
+      - target: PitstopControls
+        embed: true
+        codeSign: false
+    attributes:
+      CreatedOnToolsVersion: "26.3"
+    settings:
+      groups: [common]
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: YES
+        INFOPLIST_FILE: Pitstop/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Pitstop
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.navigation
+        INFOPLIST_KEY_NSCameraUsageDescription: Pitstop uses your camera to add photos to a saved bathroom.
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Pitstop uses your location to pin bathrooms and find the nearest one in an emergency.
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        LD_RUNPATH_SEARCH_PATHS: ["$(inherited)", "@executable_path/Frameworks"]
+        PRODUCT_BUNDLE_IDENTIFIER: com.danielgentile.GeoPoop
+        STRING_CATALOG_GENERATE_SYMBOLS: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_EMIT_LOC_STRINGS: YES
+
+  PitstopControls:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: PitstopControls
+        type: syncedFolder
+        excludes: [Info.plist]
+      - path: Shared
+        type: syncedFolder
+    attributes:
+      CreatedOnToolsVersion: "27.2"
+    settings:
+      groups: [common]
+      base:
+        INFOPLIST_FILE: PitstopControls/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Pitstop
+        INFOPLIST_KEY_NSHumanReadableCopyright: ""
+        IPHONEOS_DEPLOYMENT_TARGET: "26.2"
+        LD_RUNPATH_SEARCH_PATHS: ["$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks"]
+        PRODUCT_BUNDLE_IDENTIFIER: com.danielgentile.GeoPoop.Controls
+        SKIP_INSTALL: YES
+        STRING_CATALOG_GENERATE_SYMBOLS: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_EMIT_LOC_STRINGS: YES
+
+  PitstopTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: PitstopTests
+        type: syncedFolder
+    dependencies:
+      - target: Pitstop
+    attributes:
+      CreatedOnToolsVersion: "27.2"
+    settings:
+      groups: [common]
+      base:
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        IPHONEOS_DEPLOYMENT_TARGET: "26.2"
+        PRODUCT_BUNDLE_IDENTIFIER: com.danielgentile.GeoPoop.PitstopTests
+        STRING_CATALOG_GENERATE_SYMBOLS: NO
+        SWIFT_EMIT_LOC_STRINGS: NO
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Pitstop.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Pitstop"
+
+schemes:
+  Pitstop:
+    build:
+      targets:
+        Pitstop: all
+    test:
+      config: Debug
+      targets:
+        - name: PitstopTests
+          parallelizable: true
+    run:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
