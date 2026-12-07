@@ -49,7 +49,13 @@ Maps apps know where restaurants are. They don't know whether the bathroom insid
 
 ## Setup
 
-Open `Pitstop/Pitstop.xcodeproj` and run the `Pitstop` scheme. There are no dependencies or config files.
+The Xcode project is generated from [`Pitstop/project.yml`](Pitstop/project.yml) by [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`) and is not committed. Generate it, then open `Pitstop/Pitstop.xcodeproj` and run the `Pitstop` scheme:
+
+```sh
+xcodegen generate --spec Pitstop/project.yml
+```
+
+There are no other dependencies or config files. Change targets and build settings in `project.yml`, not in Xcode.
 
 ## Tests
 
@@ -103,6 +109,7 @@ ios.conf                        Settings for the shared iOS tooling
 .githooks/pre-push              Runs the quick check tier before a push
 scripts/seed/                   Builds the bundled unvisited-places seed, with tests
 Pitstop/
+├── project.yml                 XcodeGen spec for the generated Pitstop.xcodeproj
 ├── ExportOptions.plist         App Store export signing
 ├── Pitstop/
 │   ├── PitstopApp.swift        Entry point and SwiftData container
