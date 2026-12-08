@@ -20,7 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # uv and xcodegen come from Homebrew, which is on the runner's PATH.
+      # uv and xcodegen come from Homebrew, which is on the runner's PATH. uv takes the
+      # seed tests' Python version from .python-version.
       - run: scripts/check.sh
 
       - name: Upload the build and test logs
